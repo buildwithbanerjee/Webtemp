@@ -83,16 +83,24 @@
     </aside>`;
   }
   function hero() {
-    return `<section class="hero lazer-hero"><div class="hero-atmosphere" aria-hidden="true"></div>
-      <div class="container hero-grid"><div class="hero-copy">
-        <div class="hero-kicker"><span class="kicker-line"></span> WELCOME TO ${esc(S.name)}</div>
-        <h1 class="hero-title">WE HAVE THE<br><span class="accent">BEST SERVERS!</span></h1>
-        <p class="hero-tagline">Come to us!</p><p class="hero-sub">${esc(S.subtitle)}</p>
-        <div class="hero-cta"><a href="#join" class="btn btn-primary">${icon("gamepad")}Start playing</a><a href="${esc(S.discord)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">In the community ${icon("arrow")}</a></div>
-        <div class="hero-mini-proof"><span class="dot"></span> JAVA + BEDROCK <i></i> FREE TO JOIN <i></i> PLAYER FIRST</div>
-      </div><div class="hero-visual"><img class="hero-art" src="${esc(S.heroImage)}" alt="Voxel adventurer in a Minecraft-inspired world" width="720" height="620"><div class="hero-visual-label"><span>YOUR NEXT ADVENTURE</span><strong>STARTS HERE</strong></div></div></div>
-      <div class="container lazer-server-strip"><div class="lazer-server-mark"><img src="${esc(S.logo)}" alt="" width="34" height="34"><div><strong>${esc(S.name)} NETWORK</strong><small>${esc(fullIP())}</small></div></div><div class="lazer-server-live" data-status><span class="dot"></span><span data-status-text>Checking…</span></div><div class="lazer-server-players"><small>PLAYERS ONLINE</small><strong data-players>—/${esc(S.server.maxPlayers)}</strong></div><button class="lazer-server-copy" type="button" data-copy>${icon("copy")} COPY IP</button></div>
-      <div class="hero-bottom-line"><span>EXPLORE. BUILD. BELONG.</span><a href="#why">SCROLL TO DISCOVER ${icon("arrow")}</a></div></section>`;
+    return `<section class="home-hero">
+      <div class="home-hero-grid container">
+        <div class="home-hero-copy">
+          <span class="home-eyebrow"><i></i> MINECRAFT MULTIPLAYER NETWORK</span>
+          <h1>Your world.<br><em>Your adventure.</em></h1>
+          <p>${esc(S.subtitle)}</p>
+          <div class="home-actions"><a class="home-button" href="#connect">Join the server ${icon("arrow")}</a><a class="home-text-link" href="#modes">Explore game modes</a></div>
+          <div class="home-meta"><span>JAVA + BEDROCK</span><b></b><span>FREE TO JOIN</span><b></b><span>COMMUNITY FIRST</span></div>
+        </div>
+        <div class="home-visual" aria-hidden="true"><div class="home-visual-sun"></div><div class="home-visual-horizon"></div><div class="home-block home-block-a"></div><div class="home-block home-block-b"></div><div class="home-block home-block-c"></div><div class="home-visual-caption"><span>THE WORLD IS YOURS</span><strong>START BUILDING.</strong></div></div>
+      </div>
+      <div class="container home-serverbar" id="connect">
+        <div class="home-server-label"><span class="home-server-dot"></span><div><strong>${esc(S.name)}</strong><small>SERVER ADDRESS</small></div></div>
+        <code>${esc(fullIP())}</code><div class="home-server-state" data-status><i class="dot"></i><span data-status-text>Checking…</span></div>
+        <div class="home-server-players"><small>PLAYERS</small><strong data-players>—/${esc(S.server.maxPlayers)}</strong></div>
+        <button type="button" class="home-copy" data-copy>${icon("copy")} Copy IP</button>
+      </div>
+    </section>`;
   }
   function communityStrip() {
     return `<section class="community-strip"><div class="container community-strip-inner"><div><span class="strip-label">ONE COMMUNITY</span><strong>Many ways to play.</strong></div><span class="strip-divider"></span><div><strong>JAVA + BEDROCK</strong><small>Play together</small></div><div><strong>FAIR PLAY</strong><small>Skill over shortcuts</small></div><div><strong>PLAYER FIRST</strong><small>Your world matters</small></div><a href="about.html" class="strip-link">OUR STORY ${icon("arrow")}</a></div></section>`;
@@ -123,9 +131,14 @@
     })}</div><div class="center reveal"><a class="btn btn-ghost" href="rules.html">View Complete Rules ${icon("arrow")}</a></div>`);
   }
   function features() {
-    var F = S.features;
-    return section("why", "Benefits of our servers", "Everything you need for a better Minecraft experience.", `<div class="lazer-benefits-grid">${list(F.items, function (f) {
-      return `<article class="lazer-benefit reveal"><div class="lazer-benefit-icon">${icon(f.icon)}</div><div><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div></article>`;
+    var F = S.features.items.slice(0, 3);
+    return section("why", "A better way to play", "A community built around the game, not the grind.", `<div class="home-feature-row">${list(F, function (f, i) {
+      return `<article class="home-feature reveal"><span>0${i+1}</span><div class="home-feature-icon">${icon(f.icon)}</div><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`;
+    })}</div>`);
+  }
+  function modes() {
+    return section("modes", "Find your game", "Different ways to play. One place to call home.", `<div class="home-mode-grid">${list(S.modes.items, function (m, i) {
+      return `<article class="home-mode reveal"><span class="home-mode-number">0${i+1}</span><div class="home-mode-icon">${icon(m.icon)}</div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p><span class="home-mode-line"></span></article>`;
     })}</div>`);
   }
   function roadmap() {
@@ -157,7 +170,7 @@
     return `<section class="page-hero"><div class="container reveal"><h1>${accentLast(title)}</h1>${sub ? "<p>" + esc(sub) + "</p>" : ""}</div></section>`;
   }
   var PAGES = {
-    home: function () { return hero() + features() + modes() + roadmap() + ranks() + quickRules() + joinSteps() + discord(); },
+    home: function () { return hero() + features() + modes() + discord(); },
     about: function () {
       var A = S.about;
       return pageHero(A.title, A.subtitle) + `<section class="section"><div class="container narrow">
