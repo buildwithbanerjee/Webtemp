@@ -91,6 +91,7 @@
         <div class="hero-cta"><a href="#join" class="btn btn-primary">${icon("gamepad")}Start playing</a><a href="${esc(S.discord)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">In the community ${icon("arrow")}</a></div>
         <div class="hero-mini-proof"><span class="dot"></span> JAVA + BEDROCK <i></i> FREE TO JOIN <i></i> PLAYER FIRST</div>
       </div><div class="hero-visual"><img class="hero-art" src="${esc(S.heroImage)}" alt="Voxel adventurer in a Minecraft-inspired world" width="720" height="620"><div class="hero-visual-label"><span>YOUR NEXT ADVENTURE</span><strong>STARTS HERE</strong></div></div></div>
+      <div class="container lazer-server-strip"><div class="lazer-server-mark"><img src="${esc(S.logo)}" alt="" width="34" height="34"><div><strong>${esc(S.name)} NETWORK</strong><small>${esc(fullIP())}</small></div></div><div class="lazer-server-live" data-status><span class="dot"></span><span data-status-text>Checking…</span></div><div class="lazer-server-players"><small>PLAYERS ONLINE</small><strong data-players>—/${esc(S.server.maxPlayers)}</strong></div><button class="lazer-server-copy" type="button" data-copy>${icon("copy")} COPY IP</button></div>
       <div class="hero-bottom-line"><span>EXPLORE. BUILD. BELONG.</span><a href="#why">SCROLL TO DISCOVER ${icon("arrow")}</a></div></section>`;
   }
   function communityStrip() {
