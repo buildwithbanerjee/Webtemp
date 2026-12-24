@@ -96,7 +96,7 @@
     return `<section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <img class="hero-dragon" src="${S.heroImage}" alt="${esc(S.name)}">
+          <img class="hero-art" src="${S.heroImage}" alt="${esc(S.name)}">
           <span class="live-badge"><span class="dot"></span>${esc(S.liveBadge)}</span>
           <h1 class="hero-title">${esc(S.titleParts[0])}<span class="accent">${esc(S.titleParts[1])}</span></h1>
           <p class="hero-tagline">${esc(S.tagline)}</p>
@@ -223,6 +223,7 @@
   };
 
   /* ---------------- Render ---------------- */
+  var md = document.querySelector('meta[name="description"]'); if (md && S.description) md.setAttribute("content", S.description);
   document.title = page === "home" ? S.pageTitle : ((S.nav.filter(function (n) { return n.page === page; })[0] || {}).label || "") + " | " + S.name;
   var app = document.getElementById("app");
   app.innerHTML = header() + "<main>" + (PAGES[page] || PAGES.home)() + "</main>" + footer() + '<div class="toast" role="status"></div>';
