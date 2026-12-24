@@ -1,0 +1,301 @@
+(function () {
+  "use strict";
+  var S = window.SITE;
+  var page = document.body.getAttribute("data-page") || "home";
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+  var ICONS = {
+    coins: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+    bed: '<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',
+    swords: '<polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+    message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    crown: '<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/>',
+    ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+    gamepad: '<line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/>',
+    gavel: '<path d="m14 13-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    close: '<path d="M18 6 6 18M6 6l12 12"/>',
+    chevron: '<path d="m6 9 6 6 6-6"/>',
+    activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M20 17v5H6.5A2.5 2.5 0 0 1 4 19.5"/>',
+    briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+    arrow: '<path d="M5 12h14M12 5l7 7-7 7"/>'
+  };
+  function icon(name, cls) {
+    return `<svg class="icon ${cls || ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.zap}</svg>`;
+  }
+  function fullIP() { return S.server.port ? S.server.ip + ":" + S.server.port : S.server.ip; }
+  function accentLast(t) {
+    t = String(t); var i = t.lastIndexOf(" ");
+    return i < 0 ? '<span class="accent">' + esc(t) + "</span>" : esc(t.slice(0, i)) + ' <span class="accent">' + esc(t.slice(i + 1)) + "</span>";
+  }
+  function head(title, sub) {
+    return `<div class="section-head reveal"><h2>${accentLast(title)}</h2>${sub ? "<p>" + esc(sub) + "</p>" : ""}</div>`;
+  }
+  function section(id, title, sub, inner, cls) {
+    return `<section id="${id}" class="section ${cls || ""}"><div class="container">${head(title, sub)}${inner}</div></section>`;
+  }
+  function list(arr, fn) { return (arr || []).map(fn).join(""); }
+
+  /* ---------------- Layout ---------------- */
+  function header() {
+    return `<header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="/"><img src="${S.logo}" alt="" width="34" height="34"><span>${esc(S.name)}</span></a>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">${icon("menu")}</button>
+        <nav class="nav-links">${list(S.nav, function (n) { return `<a href="${n.href}" class="${n.page === page ? "active" : ""}">${esc(n.label)}</a>`; })}</nav>
+      </div>
+    </header>`;
+  }
+  function footer() {
+    return `<footer class="footer">
+      <div class="container footer-inner">
+        <a class="brand" href="/"><img src="${S.logo}" alt="" width="28" height="28"><span>${esc(S.name)}</span></a>
+        <button class="footer-ip" data-copy>${icon("copy")}<span>${esc(fullIP())}</span></button>
+        <p>&copy; ${esc(S.year)} ${esc(S.name)}</p>
+      </div>
+    </footer>`;
+  }
+
+  /* ---------------- Home sections ---------------- */
+  function serverCard() {
+    var s = S.server;
+    return `<div class="server-card">
+      <div class="sc-head">
+        <img src="${S.logo}" alt="" width="44" height="44">
+        <div class="sc-name"><strong>${esc(S.name)}</strong></div>
+        <span class="status" data-status><span class="dot"></span><span data-status-text>Checking…</span></span>
+      </div>
+      <div class="sc-stats">
+        <div class="stat"><span>Players</span><strong data-players>0/${esc(s.maxPlayers)}</strong></div>
+        <div class="stat"><span>Version</span><strong>${esc(s.version)}</strong></div>
+      </div>
+      <p class="sc-label">${esc(s.label)}</p>
+      <button class="btn btn-ip btn-block" data-copy>${icon("copy")}<span>Copy IP Address</span></button>
+      <div class="chips">${list(s.editions, function (e) { return `<span class="chip">${esc(e)}</span>`; })}</div>
+      <div class="activity">
+        <div class="activity-head">
+          <div><strong>${icon("activity")} Player Activity</strong><span>Last 24 hours</span></div>
+          <div class="activity-nums"><span>Peak <b data-peak>0</b></span><span>Avg <b data-avg>0</b></span></div>
+        </div>
+        <div class="activity-chart" data-chart><p>Collecting player data...</p><small>Check back soon for activity trends</small></div>
+      </div>
+    </div>`;
+  }
+  function hero() {
+    return `<section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <img class="hero-dragon" src="${S.heroImage}" alt="${esc(S.name)}">
+          <span class="live-badge"><span class="dot"></span>${esc(S.liveBadge)}</span>
+          <h1 class="hero-title">${esc(S.titleParts[0])}<span class="accent">${esc(S.titleParts[1])}</span></h1>
+          <p class="hero-tagline">${esc(S.tagline)}</p>
+          <p class="hero-sub">${esc(S.subtitle)}</p>
+          <div class="hero-cta">
+            <a href="#join" class="btn btn-primary">${icon("gamepad")}${esc(S.heroButtons.primary)}</a>
+            <a href="#modes" class="btn btn-ghost">${esc(S.heroButtons.secondary)}</a>
+          </div>
+        </div>
+        <div class="reveal">${serverCard()}</div>
+      </div>
+      <a href="#modes" class="scroll-hint">Scroll ${icon("chevron")}</a>
+    </section>`;
+  }
+  function modes() {
+    return section("modes", S.modes.title, S.modes.subtitle, `<div class="grid grid-2">${list(S.modes.items, function (m) {
+      return `<article class="card mode reveal"><div class="icon-tile ${m.color || "red"}">${icon(m.icon)}</div><div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></div></article>`;
+    })}</div>`);
+  }
+  function ranks() {
+    var R = S.ranks;
+    return section("ranks", R.title, R.subtitle, `
+      <div class="philosophy reveal">${icon("shield")}<p><strong>Our philosophy:</strong> ${esc(R.philosophy)}</p></div>
+      <div class="grid grid-3 pricing">${list(R.items, function (r) {
+        return `<article class="card price ${r.highlight ? "hl-" + r.highlight : ""} reveal">
+          ${r.badge ? `<span class="badge ${r.highlight || ""}">${esc(r.badge)}</span>` : ""}
+          <div class="price-head">${icon("crown")}<h3>${esc(r.name)}</h3></div>
+          <div class="amount"><span class="cur">${esc(S.currency)}</span>${esc(r.price)}<span class="per">/${esc(r.period)}</span></div>
+          <ul class="perks">${list(r.perks, function (p) { return "<li>" + icon("check") + esc(p) + "</li>"; })}</ul>
+          <a class="btn ${r.highlight ? "btn-primary" : "btn-outline"} btn-block" href="${esc(r.url || S.storeUrl)}" target="_blank" rel="noopener">Get ${esc(r.name)}</a>
+        </article>`;
+      })}</div>`);
+  }
+  function quickRules() {
+    var Q = S.quickRules;
+    return section("rules", Q.title, Q.subtitle, `<div class="grid grid-4">${list(Q.items, function (q, i) {
+      return `<article class="card rule reveal"><div class="icon-tile ${i % 2 ? "blue" : "red"}">${icon(q.icon)}</div><h3>${esc(q.title)}</h3><ul class="dash">${list(q.rules, function (r) { return "<li>" + esc(r) + "</li>"; })}</ul></article>`;
+    })}</div><div class="center reveal"><a class="btn btn-ghost" href="/rules">View Complete Rules ${icon("arrow")}</a></div>`);
+  }
+  function features() {
+    var F = S.features;
+    return section("why", F.title, F.subtitle, `<div class="grid grid-3">${list(F.items, function (f, i) {
+      return `<article class="card feature reveal"><div class="icon-tile ${i % 2 ? "blue" : "red"}">${icon(f.icon)}</div><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`;
+    })}</div>`);
+  }
+  function joinSteps() {
+    var J = S.join;
+    return section("join", J.title, J.subtitle, `<div class="grid grid-4 steps">${list(J.steps, function (s, i) {
+      return `<article class="card step reveal"><span class="step-num">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>${s.copy ? `<button class="btn btn-ip btn-sm" data-copy>${icon("copy")}<span>${esc(fullIP())}</span></button>` : ""}</article>`;
+    })}</div>${J.note ? `<p class="note reveal">${icon("gamepad")} ${esc(J.note)}</p>` : ""}`);
+  }
+  function discord() {
+    var D = S.discordCta;
+    return `<section id="discord" class="section"><div class="container"><div class="discord-cta reveal">
+      <div class="icon-tile blue big">${icon("message")}</div>
+      <h2>${accentLast(D.title)}</h2>
+      <p>${esc(D.text)}</p>
+      <a class="btn btn-primary" href="${esc(S.discord)}" target="_blank" rel="noopener">${icon("message")}${esc(D.button)}</a>
+      <div class="discord-stats">${D.stats.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("<i>·</i>")}</div>
+    </div></div></section>`;
+  }
+
+  /* ---------------- Inner pages ---------------- */
+  function pageHero(title, sub) {
+    return `<section class="page-hero"><div class="container reveal"><h1>${accentLast(title)}</h1>${sub ? "<p>" + esc(sub) + "</p>" : ""}</div></section>`;
+  }
+  var PAGES = {
+    home: function () { return hero() + modes() + ranks() + quickRules() + features() + joinSteps() + discord(); },
+    about: function () {
+      var A = S.about;
+      return pageHero(A.title, A.subtitle) + `<section class="section"><div class="container narrow">
+        <div class="card prose reveal">${list(A.paragraphs, function (p) { return "<p>" + esc(p) + "</p>"; })}</div>
+        <div class="grid grid-4 stats-row">${list(A.stats, function (s) { return `<div class="card stat-card reveal"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`; })}</div>
+      </div></section>` + features() + discord();
+    },
+    lore: function () {
+      var L = S.lore;
+      return pageHero(L.title, L.subtitle) + `<section class="section"><div class="container narrow"><ol class="timeline">${list(L.chapters, function (c, i) {
+        return `<li class="reveal"><span class="tl-dot ${i % 2 ? "blue" : "red"}">${icon("book")}</span><div class="card"><span class="eyebrow">Chapter ${i + 1}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div></li>`;
+      })}</ol></div></section>`;
+    },
+    rules: function () {
+      var R = S.rulesFull;
+      return pageHero(R.title, R.subtitle) + `<section class="section"><div class="container narrow">${list(R.sections, function (s, i) {
+        return `<article class="card rule-block reveal"><div class="rb-head"><div class="icon-tile ${i % 2 ? "blue" : "red"}">${icon(s.icon)}</div><h3>${esc(s.title)}</h3></div><ol class="numbered">${list(s.rules, function (r) { return "<li>" + esc(r) + "</li>"; })}</ol></article>`;
+      })}<p class="note reveal">${icon("message")} Questions or appeals? <a href="${esc(S.discord)}" target="_blank" rel="noopener">Open a ticket on Discord</a>.</p></div></section>`;
+    },
+    "how-to-join": function () {
+      var H = S.howToJoin;
+      return pageHero(H.title, H.subtitle) + `<section class="section"><div class="container">
+        <div class="ip-panel card reveal"><span>Server address</span><strong>${esc(fullIP())}</strong><button class="btn btn-ip" data-copy>${icon("copy")}<span>Copy IP Address</span></button></div>
+        <div class="grid grid-2">${list(H.editions, function (e, i) {
+          return `<article class="card reveal"><div class="rb-head"><div class="icon-tile ${i % 2 ? "blue" : "red"}">${icon(e.icon)}</div><h3>${esc(e.title)}</h3></div><ol class="numbered">${list(e.steps, function (s) { return "<li>" + esc(s) + "</li>"; })}</ol></article>`;
+        })}</div></div></section>` + joinSteps();
+    },
+    gallery: function () {
+      var G = S.gallery;
+      return pageHero(G.title, G.subtitle) + `<section class="section"><div class="container"><div class="grid grid-3 gallery">${list(G.items, function (g, i) {
+        var inner = g.src ? `<img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy">` : `<div class="ph ph-${i % 3}">${icon("image")}</div>`;
+        return `<figure class="gal-item reveal" ${g.src ? 'data-full="' + esc(g.src) + '"' : ""}>${inner}<figcaption>${esc(g.caption)}</figcaption></figure>`;
+      })}</div></div></section><div class="lightbox" hidden><button aria-label="Close">${icon("close")}</button><img alt=""></div>`;
+    },
+    staff: function () {
+      var T = S.staff;
+      return pageHero(T.title, T.subtitle) + `<section class="section"><div class="container">${list(T.groups, function (g) {
+        return `<div class="staff-group reveal"><h2 class="group-title ${g.color || "red"}">${esc(g.role)}</h2><div class="grid grid-4">${list(g.members, function (m) {
+          return `<article class="card staff-card"><img src="https://mc-heads.net/avatar/${encodeURIComponent(m.ign)}/96" alt="${esc(m.ign)}" width="72" height="72" loading="lazy"><h3>${esc(m.ign)}</h3><span class="role-tag ${g.color || "red"}">${esc(m.name)}</span></article>`;
+        })}</div></div>`;
+      })}</div></section>`;
+    },
+    hiring: function () {
+      var Hh = S.hiring;
+      return pageHero(Hh.title, Hh.subtitle) + `<section class="section"><div class="container"><div class="grid grid-3">${list(Hh.positions, function (p) {
+        return `<article class="card position reveal"><div class="pos-head">${icon("briefcase")}<h3>${esc(p.title)}</h3><span class="pill ${p.open ? "open" : "closed"}">${p.open ? "Open" : "Closed"}</span></div><p>${esc(p.text)}</p><ul class="perks">${list(p.reqs, function (r) { return "<li>" + icon("check") + esc(r) + "</li>"; })}</ul>${p.open ? `<a class="btn btn-primary btn-block" href="${esc(p.url || Hh.applyUrl)}" target="_blank" rel="noopener">Apply Now</a>` : '<button class="btn btn-outline btn-block" disabled>Applications Closed</button>'}</article>`;
+      })}</div></div></section>`;
+    },
+    contact: function () {
+      var C = S.contact;
+      var cards = `<a class="card contact-card reveal" href="${esc(S.discord)}" target="_blank" rel="noopener"><div class="icon-tile blue big">${icon("message")}</div><h3>Discord</h3><p>Open a support ticket or chat with the community.</p><span class="link">Join Discord ${icon("arrow")}</span></a>`;
+      if (S.email) cards += `<a class="card contact-card reveal" href="mailto:${esc(S.email)}"><div class="icon-tile red big">${icon("mail")}</div><h3>Email</h3><p>For business, partnerships and anything private.</p><span class="link">${esc(S.email)}</span></a>`;
+      cards += `<div class="card contact-card reveal"><div class="icon-tile red big">${icon("gamepad")}</div><h3>In-game</h3><p>Use /report or /helpop and an online staff member will respond.</p><button class="btn btn-ip btn-sm" data-copy>${icon("copy")}<span>${esc(fullIP())}</span></button></div>`;
+      return pageHero(C.title, C.subtitle) + `<section class="section"><div class="container"><div class="grid grid-3">${cards}</div><p class="note reveal">${esc(C.note)}</p></div></section>`;
+    }
+  };
+
+  /* ---------------- Render ---------------- */
+  document.title = page === "home" ? S.pageTitle : ((S.nav.filter(function (n) { return n.page === page; })[0] || {}).label || "") + " | " + S.name;
+  var app = document.getElementById("app");
+  app.innerHTML = header() + "<main>" + (PAGES[page] || PAGES.home)() + "</main>" + footer() + '<div class="toast" role="status"></div>';
+
+  /* Mobile nav */
+  var toggle = document.querySelector(".nav-toggle"), links = document.querySelector(".nav-links");
+  toggle.addEventListener("click", function () {
+    var open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+    toggle.innerHTML = icon(open ? "close" : "menu");
+  });
+  window.addEventListener("scroll", function () { document.querySelector(".nav").classList.toggle("scrolled", window.scrollY > 10); }, { passive: true });
+
+  /* Copy IP */
+  var toast = document.querySelector(".toast"), toastTimer;
+  function showToast(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200); }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); return Promise.resolve();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]");
+    if (b) { copy(fullIP()).then(function () { showToast("IP copied: " + fullIP()); }); return; }
+    var g = e.target.closest("[data-full]"), lb = document.querySelector(".lightbox");
+    if (g && lb) { lb.querySelector("img").src = g.getAttribute("data-full"); lb.hidden = false; return; }
+    if (lb && !lb.hidden && (e.target === lb || e.target.closest(".lightbox button"))) lb.hidden = true;
+  });
+  document.addEventListener("keydown", function (e) { var lb = document.querySelector(".lightbox"); if (e.key === "Escape" && lb) lb.hidden = true; });
+
+  /* Reveal on scroll */
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else els.forEach(function (el) { el.classList.add("in"); });
+
+  /* Live server status + local 24h activity chart (mcsrvstat.us) */
+  if (!document.querySelector("[data-status]")) return;
+  var KEY = "mc-activity-" + S.server.ip, DAY = 864e5;
+  function load() { try { return (JSON.parse(localStorage.getItem(KEY)) || []).filter(function (p) { return Date.now() - p.t < DAY; }); } catch (e) { return []; } }
+  function record(n) {
+    var arr = load(), last = arr[arr.length - 1];
+    if (!last || Date.now() - last.t > 5 * 60e3) arr.push({ t: Date.now(), n: n }); else last.n = Math.max(last.n, n);
+    try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+  function draw() {
+    var arr = load();
+    var peak = arr.reduce(function (m, p) { return Math.max(m, p.n); }, 0);
+    var avg = arr.length ? Math.round(arr.reduce(function (s, p) { return s + p.n; }, 0) / arr.length) : 0;
+    document.querySelector("[data-peak]").textContent = peak;
+    document.querySelector("[data-avg]").textContent = avg;
+    var box = document.querySelector("[data-chart]");
+    if (arr.length < 2) return;
+    var W = 300, H = 80, t0 = arr[0].t, span = (arr[arr.length - 1].t - t0) || 1, top = Math.max(peak, 1);
+    var pts = arr.map(function (p) { return [((p.t - t0) / span) * W, H - (p.n / top) * (H - 10) - 5]; });
+    var line = pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="spark"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#ef3340"/></linearGradient><linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef3340" stop-opacity=".35"/><stop offset="1" stop-color="#ef3340" stop-opacity="0"/></linearGradient></defs><polygon points="0,${H} ${line} ${W},${H}" fill="url(#sf)"/><polyline points="${line}" fill="none" stroke="url(#sg)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  function update() {
+    fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(fullIP()))
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { online: false }; })
+      .then(function (d) {
+        var online = !!d.online, count = online && d.players ? d.players.online || 0 : 0, max = (d.players && d.players.max) || S.server.maxPlayers;
+        document.querySelectorAll("[data-status]").forEach(function (el) { el.classList.toggle("online", online); el.querySelector("[data-status-text]").textContent = online ? "Online" : "Offline"; });
+        document.querySelectorAll("[data-players]").forEach(function (el) { el.textContent = count + "/" + max; });
+        if (online) record(count);
+        draw();
+      });
+  }
+  update();
+  setInterval(update, 60e3);
+})();
