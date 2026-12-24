@@ -134,7 +134,7 @@
     var Q = S.quickRules;
     return section("rules", Q.title, Q.subtitle, `<div class="grid grid-4">${list(Q.items, function (q, i) {
       return `<article class="card rule reveal"><div class="icon-tile ${i % 2 ? "blue" : "red"}">${icon(q.icon)}</div><h3>${esc(q.title)}</h3><ul class="dash">${list(q.rules, function (r) { return "<li>" + esc(r) + "</li>"; })}</ul></article>`;
-    })}</div><div class="center reveal"><a class="btn btn-ghost" href="rules">View Complete Rules ${icon("arrow")}</a></div>`);
+    })}</div><div class="center reveal"><a class="btn btn-ghost" href="rules.html">View Complete Rules ${icon("arrow")}</a></div>`);
   }
   function features() {
     var F = S.features;
