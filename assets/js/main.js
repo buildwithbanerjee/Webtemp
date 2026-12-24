@@ -25,6 +25,8 @@
     close: '<path d="M18 6 6 18M6 6l12 12"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>',
     activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
+    moon: '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>',
     mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>',
     book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M20 17v5H6.5A2.5 2.5 0 0 1 4 19.5"/>',
     briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
@@ -49,13 +51,12 @@
 
   /* ---------------- Layout ---------------- */
   function header() {
-    return `<header class="nav">
-      <div class="container nav-inner">
-        <a class="brand" href="./"><img src="${S.logo}" alt="" width="34" height="34"><span>${esc(S.name)}</span></a>
-        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">${icon("menu")}</button>
-        <nav class="nav-links">${list(S.nav, function (n) { return `<a href="${n.href}" class="${n.page === page ? "active" : ""}">${esc(n.label)}</a>`; })}</nav>
-      </div>
-    </header>`;
+    return `<div class="announcement-bar"><div class="container announcement-inner"><span class="announcement-mark"><i></i> THE COMMUNITY STARTS HERE</span><span class="announcement-copy">Your next great adventure is one connection away.</span><a href="how-to-join.html">Find your way in ${icon("arrow")}</a></div></div>
+    <header class="nav"><div class="container nav-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark"><img src="${S.logo}" alt="" width="36" height="36"></span><span>${esc(S.name)}<small>YOUR WORLD. YOUR RULES.</small></span></a>
+      <nav class="nav-links" id="primary-navigation">${list(S.nav, function (n) { return `<a href="${n.href}" class="${n.page === page ? "active" : ""}" ${n.page === page ? 'aria-current="page"' : ""}>${esc(n.label)}</a>`; })}</nav>
+      <div class="nav-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">${icon("sun")}</button><a class="btn btn-nav" href="${esc(S.discord)}" target="_blank" rel="noopener noreferrer">Join community ${icon("arrow")}</a><button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false">${icon("menu")}</button></div>
+    </div></header>`;
   }
   function footer() {
     return `<footer class="footer">
@@ -70,46 +71,31 @@
   /* ---------------- Home sections ---------------- */
   function serverCard() {
     var s = S.server;
-    return `<div class="server-card">
-      <div class="sc-head">
-        <img src="${S.logo}" alt="" width="44" height="44">
-        <div class="sc-name"><strong>${esc(S.name)}</strong></div>
-        <span class="status" data-status><span class="dot"></span><span data-status-text>Checking…</span></span>
-      </div>
-      <div class="sc-stats">
-        <div class="stat"><span>Players</span><strong data-players>0/${esc(s.maxPlayers)}</strong></div>
-        <div class="stat"><span>Version</span><strong>${esc(s.version)}</strong></div>
-      </div>
-      <p class="sc-label">${esc(s.label)}</p>
-      <button class="btn btn-ip btn-block" data-copy>${icon("copy")}<span>Copy IP Address</span></button>
-      <div class="chips">${list(s.editions, function (e) { return `<span class="chip">${esc(e)}</span>`; })}</div>
-      <div class="activity">
-        <div class="activity-head">
-          <div><strong>${icon("activity")} Player Activity</strong><span>Last 24 hours</span></div>
-          <div class="activity-nums"><span>Peak <b data-peak>0</b></span><span>Avg <b data-avg>0</b></span></div>
-        </div>
-        <div class="activity-chart" data-chart><p>Collecting player data...</p><small>Check back soon for activity trends</small></div>
-      </div>
-    </div>`;
+    return `<aside class="server-card"><div class="server-card-glow"></div>
+      <div class="sc-topline"><span>LIVE SERVER STATUS</span><span class="sc-live"><i></i> REAL-TIME</span></div>
+      <div class="sc-head"><img src="${esc(S.logo)}" alt="" width="48" height="48"><div class="sc-name"><strong>${esc(S.name)}</strong><span>${esc(s.label)}</span></div><span class="status" data-status><span class="dot"></span><span data-status-text>Checking…</span></span></div>
+      <div class="sc-stats"><div class="stat"><span>PLAYERS ONLINE</span><strong data-players>—/${esc(s.maxPlayers)}</strong></div><div class="stat"><span>GAME VERSION</span><strong>${esc(s.version)}</strong></div></div>
+      <div class="server-address"><div><span>SERVER ADDRESS</span><strong>${esc(fullIP())}</strong></div><button class="copy-icon" type="button" data-copy aria-label="Copy server address">${icon("copy")}</button></div>
+      <button class="btn btn-ip btn-block" type="button" data-copy>${icon("copy")}<span>Copy server address</span></button>
+      <div class="chips">${list(s.editions, function (e) { return `<span class="chip">${esc(e)} EDITION</span>`; })}</div>
+      <div class="activity"><div class="activity-head"><div><strong>${icon("activity")} Player activity</strong><span>Locally observed over the last 24 hours</span></div><div class="activity-nums"><span>Peak <b data-peak>0</b></span><span>Avg <b data-avg>0</b></span></div></div><div class="activity-chart" data-chart><p>Gathering activity data</p><small>Updates as visitors view the server status</small></div></div>
+      <p class="sc-footnote">Status provided by mcsrvstat.us · Refreshes every minute</p>
+    </aside>`;
   }
   function hero() {
-    return `<section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <img class="hero-art" src="${S.heroImage}" alt="${esc(S.name)}">
-          <span class="live-badge"><span class="dot"></span>${esc(S.liveBadge)}</span>
-          <h1 class="hero-title">${esc(S.titleParts[0])}<span class="accent">${esc(S.titleParts[1])}</span></h1>
-          <p class="hero-tagline">${esc(S.tagline)}</p>
-          <p class="hero-sub">${esc(S.subtitle)}</p>
-          <div class="hero-cta">
-            <a href="#join" class="btn btn-primary">${icon("gamepad")}${esc(S.heroButtons.primary)}</a>
-            <a href="#modes" class="btn btn-ghost">${esc(S.heroButtons.secondary)}</a>
-          </div>
-        </div>
-        <div class="reveal">${serverCard()}</div>
-      </div>
-      <a href="#modes" class="scroll-hint">Scroll ${icon("chevron")}</a>
-    </section>`;
+    return `<section class="hero"><div class="hero-atmosphere" aria-hidden="true"><span class="hero-orb"></span><span class="hero-grid-lines"></span><span class="hero-pixel pixel-a"></span><span class="hero-pixel pixel-b"></span></div>
+      <div class="container hero-grid"><div class="hero-copy">
+        <div class="hero-kicker"><span class="kicker-line"></span> A DIFFERENT KIND OF MINECRAFT COMMUNITY</div>
+        <span class="live-badge"><span class="dot"></span>${esc(S.liveBadge)}</span>
+        <h1 class="hero-title">${esc(S.titleParts[0])}<span class="accent">${esc(S.titleParts[1])}</span><span class="hero-title-period">.</span></h1>
+        <p class="hero-tagline">${esc(S.tagline)}</p><p class="hero-sub">${esc(S.subtitle)}</p>
+        <div class="hero-cta"><a href="#join" class="btn btn-primary">${icon("gamepad")}${esc(S.heroButtons.primary)}</a><a href="#modes" class="btn btn-ghost">${esc(S.heroButtons.secondary)} ${icon("arrow")}</a></div>
+        <div class="hero-proof"><div class="proof-avatars"><span>✦</span><span>✧</span><span>✦</span></div><p><strong>Find your people.</strong><br>Build something worth remembering.</p></div>
+      </div><div class="hero-visual"><div class="hero-visual-backdrop"></div><img class="hero-art" src="${esc(S.heroImage)}" alt="" width="200" height="200"><div class="hero-visual-label"><span>YOUR ADVENTURE</span><strong>BEGINS HERE</strong></div>${serverCard()}</div></div>
+      <a href="#modes" class="scroll-hint">EXPLORE THE WORLD ${icon("chevron")}</a></section>`;
+  }
+  function communityStrip() {
+    return `<section class="community-strip"><div class="container community-strip-inner"><div><span class="strip-label">ONE COMMUNITY</span><strong>Many ways to play.</strong></div><span class="strip-divider"></span><div><strong>JAVA + BEDROCK</strong><small>Play together</small></div><div><strong>FAIR PLAY</strong><small>Skill over shortcuts</small></div><div><strong>PLAYER FIRST</strong><small>Your world matters</small></div><a href="about.html" class="strip-link">OUR STORY ${icon("arrow")}</a></div></section>`;
   }
   function modes() {
     return section("modes", S.modes.title, S.modes.subtitle, `<div class="grid grid-2">${list(S.modes.items, function (m) {
@@ -164,7 +150,7 @@
     return `<section class="page-hero"><div class="container reveal"><h1>${accentLast(title)}</h1>${sub ? "<p>" + esc(sub) + "</p>" : ""}</div></section>`;
   }
   var PAGES = {
-    home: function () { return hero() + modes() + ranks() + quickRules() + features() + joinSteps() + discord(); },
+    home: function () { return hero() + communityStrip() + modes() + ranks() + quickRules() + features() + joinSteps() + discord(); },
     about: function () {
       var A = S.about;
       return pageHero(A.title, A.subtitle) + `<section class="section"><div class="container narrow">
@@ -230,24 +216,51 @@
 
   /* Mobile nav */
   var toggle = document.querySelector(".nav-toggle"), links = document.querySelector(".nav-links");
-  toggle.addEventListener("click", function () {
-    var open = links.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", open);
-    toggle.innerHTML = icon(open ? "close" : "menu");
-  });
-  window.addEventListener("scroll", function () { document.querySelector(".nav").classList.toggle("scrolled", window.scrollY > 10); }, { passive: true });
+  if (toggle && links) {
+    toggle.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      toggle.innerHTML = icon(open ? "close" : "menu");
+    });
+    links.addEventListener("click", function (e) {
+      if (e.target.closest("a")) { links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); toggle.innerHTML = icon("menu"); }
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".nav-inner") && links.classList.contains("open")) { links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); toggle.innerHTML = icon("menu"); }
+    });
+  }
+  var nav = document.querySelector(".nav");
+  function syncNav() { if (nav) nav.classList.toggle("scrolled", window.scrollY > 12); }
+  syncNav(); window.addEventListener("scroll", syncNav, { passive: true });
+
+  var themeButton = document.querySelector("[data-theme-toggle]"), savedTheme = "dark";
+  try { savedTheme = localStorage.getItem("webtemp-theme") || "dark"; } catch (e) {}
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  if (themeButton) {
+    themeButton.innerHTML = icon(savedTheme === "light" ? "moon" : "sun");
+    themeButton.setAttribute("aria-label", savedTheme === "light" ? "Switch to dark theme" : "Switch to light theme");
+    themeButton.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      themeButton.innerHTML = icon(next === "light" ? "moon" : "sun");
+      themeButton.setAttribute("aria-label", next === "light" ? "Switch to dark theme" : "Switch to light theme");
+      try { localStorage.setItem("webtemp-theme", next); } catch (e) {}
+    });
+  }
 
   /* Copy IP */
   var toast = document.querySelector(".toast"), toastTimer;
   function showToast(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200); }
   function copy(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); return Promise.resolve();
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove();
+    return ok ? Promise.resolve() : Promise.reject(new Error("Clipboard unavailable"));
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-copy]");
-    if (b) { copy(fullIP()).then(function () { showToast("IP copied: " + fullIP()); }); return; }
+    if (b) { copy(fullIP()).then(function () { showToast("Server address copied"); }).catch(function () { showToast("Copy failed. Address: " + fullIP()); }); return; }
     var g = e.target.closest("[data-full]"), lb = document.querySelector(".lightbox");
     if (g && lb) { lb.querySelector("img").src = g.getAttribute("data-full"); lb.hidden = false; return; }
     if (lb && !lb.hidden && (e.target === lb || e.target.closest(".lightbox button"))) lb.hidden = true;
@@ -285,18 +298,33 @@
     var line = pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="spark"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#ef3340"/></linearGradient><linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef3340" stop-opacity=".35"/><stop offset="1" stop-color="#ef3340" stop-opacity="0"/></linearGradient></defs><polygon points="0,${H} ${line} ${W},${H}" fill="url(#sf)"/><polyline points="${line}" fill="none" stroke="url(#sg)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
   }
+  var statusBusy = false;
   function update() {
-    fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(fullIP()))
-      .then(function (r) { return r.json(); })
-      .catch(function () { return { online: false }; })
+    if (statusBusy) return;
+    if (!S.server.ip || S.server.ip === "play.example.com") {
+      document.querySelectorAll("[data-status-text]").forEach(function (el) { el.textContent = "Demo setup"; });
+      document.querySelectorAll("[data-players]").forEach(function (el) { el.textContent = "—/" + S.server.maxPlayers; });
+      return;
+    }
+    statusBusy = true;
+    var controller = "AbortController" in window ? new AbortController() : null;
+    var timeout = setTimeout(function () { if (controller) controller.abort(); }, 9000);
+    fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(fullIP()), { signal: controller ? controller.signal : undefined, cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("Status service unavailable"); return r.json(); })
       .then(function (d) {
-        var online = !!d.online, count = online && d.players ? d.players.online || 0 : 0, max = (d.players && d.players.max) || S.server.maxPlayers;
-        document.querySelectorAll("[data-status]").forEach(function (el) { el.classList.toggle("online", online); el.querySelector("[data-status-text]").textContent = online ? "Online" : "Offline"; });
+        var online = !!d.online, count = online && d.players ? Number(d.players.online) || 0 : 0, max = (d.players && d.players.max) || S.server.maxPlayers;
+        document.querySelectorAll("[data-status]").forEach(function (el) {
+          el.classList.toggle("online", online); el.classList.toggle("offline", !online);
+          var label = el.querySelector("[data-status-text]"); if (label) label.textContent = online ? "Online" : "Offline";
+        });
         document.querySelectorAll("[data-players]").forEach(function (el) { el.textContent = count + "/" + max; });
-        if (online) record(count);
-        draw();
-      });
+        if (online) record(count); draw();
+      })
+      .catch(function () {
+        document.querySelectorAll("[data-status-text]").forEach(function (el) { el.textContent = "Unavailable"; });
+        document.querySelectorAll("[data-players]").forEach(function (el) { el.textContent = "—/" + S.server.maxPlayers; });
+      })
+      .then(function () { clearTimeout(timeout); statusBusy = false; });
   }
-  update();
-  setInterval(update, 60e3);
+  update(); setInterval(update, 60e3);
 })();

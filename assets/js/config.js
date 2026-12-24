@@ -3,28 +3,30 @@
    Every piece of text, link, price and list on the site comes from here.
    ===================================================================== */
 window.SITE = {
-  name: "YourServer",
-  titleParts: ["Your", "Server"],           // hero title: [white part, accent part]
-  pageTitle: "YourServer - Minecraft Server | Survival SMP",
-  description: "A Minecraft server for Java + Bedrock. Fair play, no pay-to-win, active staff and a player-driven economy.",
+  name: "NOVA REALMS",
+  titleParts: ["NOVA", "REALMS"],           // hero title: [white part, accent part]
+  pageTitle: "NOVA REALMS | A Minecraft Community",
+  description: "A world built by its players. Discover a community-first Minecraft network with Java and Bedrock support, fair play and unforgettable adventures.",
   logo: "assets/img/logo.svg",
   heroImage: "assets/img/hero.svg",
-  liveBadge: "Server is LIVE!",
-  tagline: "Survival SMP",
-  subtitle: "Java + Bedrock • Fair Play • No Pay-to-Win",
+  liveBadge: "A WORLD OF YOUR OWN",
+  tagline: "Your next chapter starts here.",
+  subtitle: "Survival, creativity and community. All in one place.",
   heroButtons: { primary: "Start Playing Now", secondary: "See Game Modes" },
   currency: "₹",
   discord: "https://discord.gg/your-invite",
   storeUrl: "https://discord.gg/your-invite",  // where the "Get <rank>" buttons go
   email: "",                                    // optional, e.g. "support@yourserver.com"
   year: new Date().getFullYear(),
+  theme: { default: "dark", accent: "#b6f36b" },
+  announcement: { enabled: true, text: "A better world is built together.", href: "about.html" },
 
   server: {
     ip: "play.example.com",
     port: null,                 // e.g. 25565; null hides the port
     version: "1.20+",
     maxPlayers: 100,
-    label: "YourServer Survival",
+    label: "NOVA REALMS NETWORK",
     editions: ["Java", "Bedrock"]
   },
 
@@ -41,8 +43,8 @@ window.SITE = {
   ],
 
   modes: {
-    title: "Game Modes",
-    subtitle: "Multiple ways to play, one community.",
+    title: "Find your way to play",
+    subtitle: "Different adventures. One world-class community.",
     items: [
       { icon: "coins",    color: "red",  title: "Survival",   text: "Classic survival with land claims, shops and a player economy." },
       { icon: "bed",      color: "blue", title: "BedWars",    text: "Protect your bed, destroy enemies. Fast-paced team battles." },
@@ -52,8 +54,8 @@ window.SITE = {
   },
 
   ranks: {
-    title: "Premium Ranks",
-    subtitle: "Support the server, unlock exclusive perks.",
+    title: "A little extra. Never an unfair edge.",
+    subtitle: "Optional ways to support the world you love.",
     philosophy: "Ranks offer convenience features like extra homes and daily bonuses — not combat advantages. Free players can earn everything through gameplay.",
     items: [
       { name: "VIP",    price: "49",  period: "month", perks: ["In-game & Discord tag", "2 homes", "Priority queue", "Daily coin bonus", "Small backpack"] },
@@ -76,8 +78,8 @@ window.SITE = {
   },
 
   features: {
-    title: "Why Play Here",
-    subtitle: "Built for players who value fairness and quality.",
+    title: "More than a server",
+    subtitle: "The little things that make a world feel like home.",
     items: [
       { icon: "scale",   title: "Fair Economy",   text: "Anti-inflation systems with player shops. No admin-spawned items." },
       { icon: "shield",  title: "Anti-Cheat",     text: "Advanced detection keeps gameplay fair for everyone." },
@@ -89,8 +91,8 @@ window.SITE = {
   },
 
   join: {
-    title: "How to Join",
-    subtitle: "Four steps to start playing.",
+    title: "Your adventure is four steps away",
+    subtitle: "No complicated setup. Just you, Minecraft and a new world.",
     steps: [
       { title: "Copy Server IP", text: "Click below to copy the address.", copy: true },
       { title: "Open Minecraft", text: "Java or Bedrock Edition." },
@@ -101,8 +103,8 @@ window.SITE = {
   },
 
   discordCta: {
-    title: "Join Discord",
-    text: "Get support, event updates, and connect with players.",
+    title: "Your people are already here",
+    text: "Meet fellow players, find a team, share your builds and hear what is coming next.",
     button: "Join Discord Server",
     stats: ["Active community", "24/7 Support"]
   },
