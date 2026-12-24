@@ -1,7 +1,9 @@
 # Webtemp — Minecraft Server Website Template
 
 A dark, glowy Minecraft server website (red/blue accents, Cinzel + Inter), built as a reusable, config-driven template.
-Pure HTML/CSS/JS — no build step, no dependencies. Made for **Cloudflare Pages**.
+Pure HTML/CSS/JS — no build step, no dependencies. Works on **GitHub Pages** and **Cloudflare Pages** (all links are relative).
+
+**Live demo:** https://buildwithbanerjee.github.io/Webtemp/
 
 ## Pages
 `/` home · `/about` · `/lore` · `/rules` · `/how-to-join` · `/gallery` · `/staff` · `/hiring` · `/contact` · custom `404.html`
@@ -21,6 +23,10 @@ Home sections: hero + live server card, Game Modes, Premium Ranks, Quick Rules, 
 - One-click **Copy IP** with toast
 - Scroll-reveal animations, hover glows, sticky blurred navbar, mobile menu
 - Fully responsive, respects `prefers-reduced-motion`
+
+## Deploy on GitHub Pages
+Repo **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
+The site goes live at `https://<user>.github.io/<repo>/` in a minute or two. `.nojekyll` makes Pages serve files as-is.
 
 ## Deploy on Cloudflare Pages
 1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick this repo.

@@ -51,7 +51,7 @@
   function header() {
     return `<header class="nav">
       <div class="container nav-inner">
-        <a class="brand" href="/"><img src="${S.logo}" alt="" width="34" height="34"><span>${esc(S.name)}</span></a>
+        <a class="brand" href="./"><img src="${S.logo}" alt="" width="34" height="34"><span>${esc(S.name)}</span></a>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">${icon("menu")}</button>
         <nav class="nav-links">${list(S.nav, function (n) { return `<a href="${n.href}" class="${n.page === page ? "active" : ""}">${esc(n.label)}</a>`; })}</nav>
       </div>
@@ -60,7 +60,7 @@
   function footer() {
     return `<footer class="footer">
       <div class="container footer-inner">
-        <a class="brand" href="/"><img src="${S.logo}" alt="" width="28" height="28"><span>${esc(S.name)}</span></a>
+        <a class="brand" href="./"><img src="${S.logo}" alt="" width="28" height="28"><span>${esc(S.name)}</span></a>
         <button class="footer-ip" data-copy>${icon("copy")}<span>${esc(fullIP())}</span></button>
         <p>&copy; ${esc(S.year)} ${esc(S.name)}</p>
       </div>
@@ -134,7 +134,7 @@
     var Q = S.quickRules;
     return section("rules", Q.title, Q.subtitle, `<div class="grid grid-4">${list(Q.items, function (q, i) {
       return `<article class="card rule reveal"><div class="icon-tile ${i % 2 ? "blue" : "red"}">${icon(q.icon)}</div><h3>${esc(q.title)}</h3><ul class="dash">${list(q.rules, function (r) { return "<li>" + esc(r) + "</li>"; })}</ul></article>`;
-    })}</div><div class="center reveal"><a class="btn btn-ghost" href="/rules">View Complete Rules ${icon("arrow")}</a></div>`);
+    })}</div><div class="center reveal"><a class="btn btn-ghost" href="rules">View Complete Rules ${icon("arrow")}</a></div>`);
   }
   function features() {
     var F = S.features;

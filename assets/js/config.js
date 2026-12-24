@@ -29,15 +29,15 @@ window.SITE = {
   },
 
   nav: [
-    { label: "Home", href: "/", page: "home" },
-    { label: "About", href: "/about", page: "about" },
-    { label: "Lore", href: "/lore", page: "lore" },
-    { label: "Rules", href: "/rules", page: "rules" },
-    { label: "How to Join", href: "/how-to-join", page: "how-to-join" },
-    { label: "Gallery", href: "/gallery", page: "gallery" },
-    { label: "Staff", href: "/staff", page: "staff" },
-    { label: "Hiring", href: "/hiring", page: "hiring" },
-    { label: "Contact", href: "/contact", page: "contact" }
+    { label: "Home", href: "./", page: "home" },
+    { label: "About", href: "about", page: "about" },
+    { label: "Lore", href: "lore", page: "lore" },
+    { label: "Rules", href: "rules", page: "rules" },
+    { label: "How to Join", href: "how-to-join", page: "how-to-join" },
+    { label: "Gallery", href: "gallery", page: "gallery" },
+    { label: "Staff", href: "staff", page: "staff" },
+    { label: "Hiring", href: "hiring", page: "hiring" },
+    { label: "Contact", href: "contact", page: "contact" }
   ],
 
   modes: {
